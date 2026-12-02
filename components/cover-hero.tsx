@@ -27,6 +27,8 @@ export function CoverHero({ src, children }: CoverHeroProps) {
         src={src}
         alt=""
         aria-hidden="true"
+        fetchPriority="high"
+        decoding="async"
         className="theme-media-image absolute inset-0 h-full w-full object-cover"
       />
 

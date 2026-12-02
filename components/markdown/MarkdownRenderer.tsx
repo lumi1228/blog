@@ -8,6 +8,7 @@
  */
 
 import ReactMarkdown from "react-markdown";
+import Image from "next/image";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
@@ -266,15 +267,48 @@ export async function MarkdownRenderer({
     },
 
     // img：lazy loading + 保证 alt 存在
-    img: ({ src, alt, ...props }) => {
+    img: ({ src, alt, width, height, ...props }) => {
+      const imageSrc = typeof src === "string" ? src : "";
+      let shouldOptimize = imageSrc.startsWith("/") && !imageSrc.startsWith("//");
+
+      if (!shouldOptimize && imageSrc) {
+        try {
+          const imageUrl = new URL(imageSrc);
+          shouldOptimize =
+            imageUrl.protocol === "https:" &&
+            imageUrl.hostname.endsWith(".supabase.co") &&
+            imageUrl.pathname.startsWith("/storage/v1/object/public/");
+        } catch {
+          shouldOptimize = false;
+        }
+      }
+
+      const imageWidth = typeof width === "number" ? width : Number(width) || 1200;
+      const imageHeight = typeof height === "number" ? height : Number(height) || 800;
+      const imageClassName = "my-5 max-w-full rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-elevated)] p-1.5 shadow-[var(--shadow-sm)]";
+
+      if (shouldOptimize && imageSrc) {
+        return (
+          <Image
+            src={imageSrc}
+            alt={alt ?? ""}
+            width={imageWidth}
+            height={imageHeight}
+            sizes="(max-width: 1280px) calc(100vw - 3rem), 912px"
+            loading="lazy"
+            className={`${imageClassName} h-auto w-full`}
+            {...props}
+          />
+        );
+      }
+
       return (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={src}
+          src={imageSrc}
           alt={alt ?? ""}
           loading="lazy"
-          className="my-5 max-w-full rounded-[var(--radius-lg)] border border-[var(--border-default)]
-                     bg-[var(--bg-elevated)] p-1.5 shadow-[var(--shadow-sm)]"
+          className={imageClassName}
           {...props}
         />
       );
