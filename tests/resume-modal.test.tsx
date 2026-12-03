@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach, beforeAll, afterEach } from "vite
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { ResumeModal } from "@/components/resume-modal";
 import type { ResumeData } from "@/lib/types";
+import html2canvas from "html2canvas-pro";
 
 // next-intl：返回 key 透传 + 固定 locale
 vi.mock("next-intl", () => ({
@@ -18,8 +19,15 @@ vi.mock("next-intl", () => ({
 const save = vi.fn();
 const addImage = vi.fn();
 const addPage = vi.fn();
+const pdfOptions = vi.fn();
 vi.mock("jspdf", () => ({
   default: class {
+    /**
+     * --- @ty.aicoding@ ---
+     */
+    constructor(options: unknown) {
+      pdfOptions(options);
+    }
     internal = { pageSize: { getWidth: () => 595, getHeight: () => 842 } };
     addImage = addImage;
     addPage = addPage;
@@ -80,6 +88,7 @@ beforeAll(() => {
 beforeEach(() => {
   save.mockClear();
   addImage.mockClear();
+  pdfOptions.mockClear();
   fetchConfig = { gateOpen: true };
   sessionUnlocked = false;
   (global.fetch as any) = vi.fn(async (_url: string, init: any) => {
@@ -163,6 +172,15 @@ describe("ResumeModal（授权码门禁 + 打开探测）", () => {
     expect(screen.getAllByText(/projectTechStack/)).toHaveLength(1);
     fireEvent.click(screen.getByText("export"));
     await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    expect(html2canvas).toHaveBeenCalledWith(
+      document.getElementById("resume-print-area"),
+      expect.objectContaining({ scale: 2 })
+    );
+    expect(pdfOptions).toHaveBeenCalledWith({ unit: "pt", format: "a4", compress: true });
+    expect(addImage).toHaveBeenCalledWith(
+      "data:image/png;base64,AAAA", "PNG", 0, 24, 595, expect.any(Number), undefined, "SLOW"
+    );
+    expect(save).toHaveBeenCalledWith("张三.pdf");
   });
 
   /**

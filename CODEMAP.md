@@ -117,7 +117,7 @@ npm run test:e2e     # Playwright e2e tests
 │   ├── blog-list-view.tsx       # 博客列表共享视图（头部 + Tab 栏 + ArticleCard 网格 + 分页 + 空状态），/blog 与 /category/[slug] 共用
 │   ├── blog-tabs.tsx            # 博客列表顶部 Tab 栏（全部→/blog，分类→/category/[slug]，真实链接 + aria-current 高亮）
 │   ├── cover-hero.tsx           # 文章详情页封面 Hero 头部（封面作标题背景 + 暗色蒙版保证文字可读）
-│   ├── resume-modal.tsx         # About page: 查看简历 entry + 授权码门禁 + preview modal + PDF export (jsPDF + html2canvas-pro)
+│   ├── resume-modal.tsx         # About page: 查看简历 entry + 授权码门禁 + preview modal + PDF export (html2canvas-pro 2x PNG + jsPDF 无损压缩，安全断点分页)
 │   ├── column-card.tsx          # Doc-set card (links to /docs; not used on homepage)
 │   ├── pagination.tsx
 │   ├── TableOfContents.tsx      # Floating TOC for post detail

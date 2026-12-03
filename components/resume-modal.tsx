@@ -123,6 +123,10 @@ export function ResumeModal() {
     [code, unlocking, locale, t]
   );
 
+  /**
+   * 保留 2 倍分辨率和 PNG 像素，使用无损压缩减小 PDF 体积。
+   * --- @ty.aicoding@ ---
+   */
   const handleExport = useCallback(async () => {
     const el = document.getElementById("resume-print-area");
     if (!el || exporting || !resume) return;
@@ -147,7 +151,7 @@ export function ResumeModal() {
         },
       });
 
-      const pdf = new jsPDF({ unit: "pt", format: "a4" });
+      const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
       const pageW = pdf.internal.pageSize.getWidth();
       const pageH = pdf.internal.pageSize.getHeight();
 
@@ -201,7 +205,8 @@ export function ResumeModal() {
         const imgData = pageCanvas.toDataURL("image/png");
         const imgH = (sliceH * pageW) / canvas.width;
         if (!first) pdf.addPage();
-        pdf.addImage(imgData, "PNG", 0, margin, pageW, imgH);
+        // SLOW 是 PNG 的无损压缩等级，不降低分辨率或改用有损 JPEG。
+        pdf.addImage(imgData, "PNG", 0, margin, pageW, imgH, undefined, "SLOW");
         first = false;
         renderY = sliceEnd;
       }
