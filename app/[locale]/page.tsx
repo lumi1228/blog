@@ -18,8 +18,8 @@ interface PageProps {
 }
 
 const descriptions: Record<Locale, string> = {
-  "zh-CN": "一个女性开发者的技术博客",
-  en: "A female developer's tech blog",
+  "zh-CN": "lumi 的技术博客：多年深耕前端，分享复杂业务系统、AI 应用落地与 Web3 前端探索。",
+  en: "lumi's blog on frontend engineering, applied AI, complex business systems and Web3 exploration.",
 };
 
 const ogLocales: Record<Locale, string> = {
@@ -117,7 +117,7 @@ function HomeContent({
           </div>
 
           <div className="relative mx-auto w-full max-w-[1200px] px-6">
-            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.35fr_0.85fr] lg:gap-12">
               {/* 左侧：文字内容 */}
               <div className="max-w-2xl relative z-10">
                 <div className="mb-6 animate-fade-in-up stagger-1 flex justify-start">
@@ -132,7 +132,7 @@ function HomeContent({
 
                 <h1
                   className="mb-6 text-4xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)]
-                             sm:text-5xl lg:text-6xl animate-fade-in-up stagger-2"
+                             sm:text-5xl lg:text-[3.25rem] animate-fade-in-up stagger-2"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {t("home.title1")}
@@ -142,18 +142,31 @@ function HomeContent({
                   </span>
                 </h1>
 
-                <p className="mb-9 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg animate-fade-in-up stagger-3">
+                <p className="mb-7 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg animate-fade-in-up stagger-3">
                   {t("home.description1")}
                   <br />
                   {t("home.description2")}
                 </p>
 
-                <div className="flex flex-wrap items-start gap-4 animate-fade-in-up stagger-4">
+                <dl aria-label={t("home.capabilitiesLabel")} className="mb-8 grid gap-4 border-y border-[var(--border-default)] py-5 sm:grid-cols-3 animate-fade-in-up stagger-4">
+                  {(["frontend", "ai", "web3"] as const).map((capability) => (
+                    <div key={capability}>
+                      <dt className="mb-1.5 text-base font-semibold text-[var(--text-primary)]">
+                        {t(`home.capabilities.${capability}.title`)}
+                      </dt>
+                      <dd className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {t(`home.capabilities.${capability}.description`)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="flex flex-wrap items-start gap-4 animate-fade-in-up stagger-5">
                   <a
                     href="#blog"
                     className="inline-flex items-center gap-2 rounded-[var(--radius-md)]
                                bg-[var(--accent-primary)] px-7 py-3.5 text-sm font-semibold
-                               text-[var(--bg-primary)] transition-all duration-[var(--duration-normal)]
+                               text-white transition-all duration-[var(--duration-normal)]
                                hover:shadow-[0_0_30px_var(--glow-primary)] hover:scale-[1.03] active:scale-95"
                   >
                     {t("home.startReading")}
@@ -187,7 +200,7 @@ function HomeContent({
                     {siteAvatar ? (
                       <Image
                         src={siteAvatar}
-                        alt="头像"
+                        alt={t("home.avatarAlt")}
                         fill
                         className="object-cover"
                         priority

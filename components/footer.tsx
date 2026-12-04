@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { aboutConfig } from "@/config/about";
 
 const socialLinks = [
   {
@@ -13,7 +14,7 @@ const socialLinks = [
   },
   {
     label: "邮箱",
-    href: "mailto:hello@lumi.dev",
+    href: `mailto:${aboutConfig.contactEmail.user}@${aboutConfig.contactEmail.domain}`,
     icon: (
       <svg
         className="h-5 w-5"

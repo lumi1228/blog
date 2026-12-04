@@ -63,7 +63,7 @@ npm run test:e2e     # Playwright e2e tests
 │   │   ├── page.tsx             # Homepage (intro + public posts; no docs cards or docs query)
 │   │   ├── layout.tsx           # Locale layout (navbar + footer)
 │   │   ├── not-found.tsx        # 404 page
-│   │   ├── about/               # About page (intro + skills + collaboration + contact + 查看简历 entry)
+│   │   ├── about/               # About page (identity + concise frontend/AI/Web3 experience cards + contact + 查看简历 entry; no project list or tech-stack matrix)
 │   │   ├── blog/                # Unified blog list (全部 tab) — paginated, shares BlogListView
 │   │   ├── category/[slug]/     # Category filtered post list (shares BlogListView, category tab active)
 │   │   ├── tag/[slug]/          # Tag filtered post list
@@ -211,7 +211,7 @@ npm run test:e2e     # Playwright e2e tests
 | Admin categories/tags | `components/admin/category-manager.tsx`, `components/admin/tag-manager.tsx` |
 | Admin columns | `components/admin/columns-workspace.tsx` |
 | 文章封面体系 | 分类封面：`category-manager.tsx`；专栏（知识库一级分类）封面：`columns-left-panel.tsx → ColumnModal`；章节封面：`columns-left-panel.tsx → ChapterModal`；文章封面：`post-editor.tsx`；统一控件 `components/admin/cover-image-field.tsx`。前台展示优先级 `coverImage ?? coverImageFallback`：列表卡片 `article-card.tsx`；详情页头部以 `components/cover-hero.tsx`（封面作标题背景 + 暗色蒙版 + 浅色文字，保证任意封面/主题文字可读）；`components/home-docs-section.tsx → DocsCard` 为保留组件，已不在首页挂载。回退在 `lib/db.ts`（`getPosts`/`getPostBySlug`/`getColumnBySlug`）解析，章节封面优先于分类封面；专栏封面经 `getColumns` 读取 `columns.cover_image`；**OG/SEO 图仅用 `coverImage`，不含回退**。DB：`categories.cover_image`、`columns.cover_image`、`column_chapters.cover_image`（见 `supabase/schema.sql` 与 `supabase/migration-cover-images.sql`）|
-| About page | `app/[locale]/about/page.tsx`, `config/about.ts`, `components/resume-modal.tsx` |
+| About page | `app/[locale]/about/page.tsx`, `config/about.ts` (identity and capability order), `messages/zh-CN.json`, `messages/en.json` (bilingual capability copy), `components/resume-modal.tsx` (existing gated entry) |
 | Resume (about modal + PDF) | `components/resume-modal.tsx`, `lib/db.ts → getResume(locale, client?)`; 授权码门禁，打开时探测门禁状态，数据不随页面下发；未授权探测响应附带 `sessionTtlSeconds`，复用该请求展示免验证时长 |
 | Public gate duration hint | `components/access-session-hint.tsx` 统一中英文时长提示；知识库配置由 `app/[locale]/layout.tsx → lib/db.ts → getAccessGateSessionTtl("docs")` 随页面下发并通过 Context 共用，简历时长来自已有探测请求，不新增前端配置接口。天数取 `sessionTtlSeconds / 86400`，提示时长上限且不超过授权码期限；未获取时长时只保留输入提示 |
 | Resume unlock API | `app/api/resume/unlock/route.ts`（POST，读取 `access_gate_settings(resource=resume)`；关闭时直接返回简历；开启时接受拥有 `resume` 范围的授权码并下发独立的 `resume_access` httpOnly Cookie，有效期取资源会话 TTL 与授权码剩余时间中的较早者；简历响应禁止缓存）|

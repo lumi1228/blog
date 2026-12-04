@@ -21,11 +21,18 @@
     "sessionHint": "After verification, you won't need to enter the code again for up to {days} days, or until the access code expires, whichever comes first."
   },
   "home": {
-    "badge": "AI Application Frontend Engineer · Next.js Full-Stack Engineer",
-    "title1": "Where Code Meets",
-    "title2": "Design",
-    "description1": "Documenting tech explorations, design thinking, and growth.",
-    "description2": "Build with code, express with design, preserve with words.",
+    "badge": "Hi, I'm lumi · Frontend Engineer",
+    "title1": "Explore the world through code,",
+    "title2": "embrace life with passion.",
+    "description1": "Notes on technology, design, and personal growth.",
+    "description2": "Built with code, expressed through design, captured in words.",
+    "avatarAlt": "Portrait of lumi",
+    "capabilitiesLabel": "Capabilities and experience",
+    "capabilities": {
+      "frontend": { "title": "Frontend Engineering", "description": "Complex systems · Engineering · Performance" },
+      "ai": { "title": "AI Product Integration", "description": "Platform APIs · Async UX · Workflow" },
+      "web3": { "title": "Web3 Application Frontend", "description": "Product UI · Interaction · Delivery" }
+    },
     "startReading": "Start Reading",
     "browseColumns": "Browse Knowledge Base",
     "latestArticles": "Latest Articles",
@@ -94,12 +101,39 @@
   },
   "about": {
     "greeting": "Hi, I'm",
-    "sectionAbout": "About Me",
-    "sectionSkills": "Skills & Core Strengths",
-    "sectionCollaboration": "Work With Me",
+    "sectionCapabilities": "Capabilities & Direction",
     "sectionContact": "Contact",
     "viewResume": "View Resume",
-    "revealEmail": "Click to reveal email"
+    "revealEmail": "Click to reveal email",
+    "avatarAlt": "Portrait of lumi",
+    "emailLabel": "Email",
+    "tagline": "Writing code, sharing what I learn along the way.",
+    "eyebrow": "About me",
+    "summary": "I'm a frontend engineer who enjoys turning complex requirements into clear, usable interfaces. This blog is where I share hands-on project work, lessons from mistakes, and thoughts as I learn something new.",
+    "capabilities": {
+      "frontend": {
+        "eyebrow": "ENGINEERING",
+        "title": "Complex business frontend",
+        "description": "Turn complex business requirements into maintainable frontend systems, making considered trade-offs between interaction design, performance and long-term maintainability.",
+        "focusLabel": "Frontend focus areas",
+        "highlights": {
+          "business": "Business systems",
+          "components": "Component systems",
+          "performance": "Performance"
+        }
+      },
+      "ai": {
+        "eyebrow": "PRODUCT INTEGRATION",
+        "title": "AI Applications",
+        "description": "Connect AI capabilities with real business needs, using clear interactions and feedback to help users understand and intervene in unpredictable generation processes."
+      },
+      "web3": {
+        "eyebrow": "WEB3 DEVELOPMENT",
+        "title": "Web3 frontend development",
+        "description": "Bring hands-on Web3 frontend experience, emphasizing accurate interactions across complex states and making products more approachable through clear feedback and guidance."
+      }
+    },
+    "contactIntro": "Let's exchange ideas about complex frontend systems, bringing AI into existing platforms, and Web3 frontend project work. I'd love to hear about your projects."
   },
   "resume": {
     "title": "My Resume",

@@ -21,11 +21,18 @@
     "sessionHint": "验证后最多 {days} 天内无需重复输入，且不超过授权码有效期。"
   },
   "home": {
-    "badge": "AI应用前端工程师 · Next全栈工程师",
-    "title1": "代码与设计的",
-    "title2": "交汇之处",
+    "badge": "你好，我是 lumi · 前端工程师",
+    "title1": "用代码探索世界，",
+    "title2": "用热爱感受生活。",
     "description1": "记录技术探索、设计思考与成长感悟。",
     "description2": "用代码构建，用设计表达，用文字沉淀。",
+    "avatarAlt": "lumi 的头像",
+    "capabilitiesLabel": "能力与经验",
+    "capabilities": {
+      "frontend": { "title": "深耕前端", "description": "复杂系统 · 工程化 · 性能治理" },
+      "ai": { "title": "AI 产品集成", "description": "平台接入 · 异步交互 · 流程闭环" },
+      "web3": { "title": "Web3 应用前端", "description": "产品界面 · 业务交互 · 项目交付" }
+    },
     "startReading": "开始阅读",
     "browseColumns": "浏览知识库",
     "latestArticles": "最新文章",
@@ -94,12 +101,39 @@
   },
   "about": {
     "greeting": "Hi, I'm",
-    "sectionAbout": "关于我",
-    "sectionSkills": "技能与核心竞争力",
-    "sectionCollaboration": "与我合作",
+    "sectionCapabilities": "能力与方向",
     "sectionContact": "联系我",
     "viewResume": "查看简历",
-    "revealEmail": "点击显示邮箱"
+    "revealEmail": "点击显示邮箱",
+    "avatarAlt": "lumi 的头像",
+    "emailLabel": "邮箱",
+    "tagline": "写代码，也记录一路上的思考。",
+    "eyebrow": "关于我",
+    "summary": "我是一名前端工程师，喜欢把复杂的需求拆解成清晰、好用的界面。这里记录项目中的实践、踩过的坑，以及学习新东西时的思考。",
+    "capabilities": {
+      "frontend": {
+        "eyebrow": "工程能力",
+        "title": "深耕前端",
+        "description": "擅长复杂业务的前端设计与工程化落地，在交互体验、系统可维护性与性能之间做出合理取舍。",
+        "focusLabel": "前端实践重点",
+        "highlights": {
+          "business": "复杂业务",
+          "components": "组件体系",
+          "performance": "性能体验"
+        }
+      },
+      "ai": {
+        "eyebrow": "应用集成",
+        "title": "AI 应用",
+        "description": "关注 AI 能力与实际业务的结合，通过清晰的交互与反馈，让不确定的生成过程成为可理解、可干预的产品体验。"
+      },
+      "web3": {
+        "eyebrow": "Web3 开发",
+        "title": "Web3 前端开发",
+        "description": "具备 Web3 产品前端实践，重视复杂状态下的交互准确性，以清晰的状态表达和操作引导降低使用门槛。"
+      }
+    },
+    "contactIntro": "欢迎交流复杂业务前端、现有平台的 AI 能力接入，以及 Web3 前端项目实践。也欢迎分享你的项目与想法。"
   },
   "resume": {
     "title": "我的简历",
